@@ -1,36 +1,51 @@
-{
-    "0": {
-      "id": 0,
-      "title": "Baby One More Time",
-      "artist": "Britney Spears",
-      "length": 237,
-      "year": 1998,
-      "genres": [
-        "dance pop",
-        "teen pop"
-      ]
+[
+    {
+        "id": 0,
+        "title": "Baby One More Time",
+        "artist": "Britney Spears",
+        "length": 237,
+        "year": 1998,
+        "genres": [
+            "dance pop",
+            "teen pop"
+        ]
     },
-    "1": {
-      "id": 1,
-      "title": "It's my life",
-      "artist": "Bon Jovi",
-      "length": 224,
-      "year": 2000,
-      "genres": [
-        "pop rock",
-        "arena rock"
-      ]
+    {
+        "id": 1,
+        "title": "It's my life",
+        "artist": "Bon Jovi",
+        "length": 224,
+        "year": 2000,
+        "genres": [
+            "pop rock",
+            "arena rock"
+        ]
     },
-    "2": {
-      "id": 2,
-      "title": "Suerte",
-      "artist": "Shakira",
-      "length": 196,
-      "year": 2001,
-      "genres": [
-        "worldbeat",
-        "latin"
-      ]
+    {
+        "id": 2,
+        "title": "Suerte",
+        "artist": "Shakira",
+        "length": 196,
+        "year": 2001,
+        "genres": [
+            "worldbeat",
+            "latin"
+        ]
+    },
+    {
+        "title": "Lovely life",
+        "artist": "Emanuel",
+        "length": "1",
+        "year": "1",
+        "genres": "Pop,Rumba",
+        "id": 3
+    },
+    {
+        "title": "Let's rock it",
+        "artist": "John",
+        "length": "120",
+        "year": "2021",
+        "genres": "Reggae,Slow",
+        "id": 4
     }
-  }
-  
+]

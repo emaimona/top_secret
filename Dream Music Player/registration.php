@@ -13,6 +13,8 @@
         }
         if (!$email) {
             $errors['email'] = 'Email is required';
+        } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = "Email must be valid";
         }
         if (!$password) {
             $errors['password'] = 'Password is required';
@@ -28,9 +30,14 @@
             $stor = new UserStorage();
             $user = $stor->findOne(['username' => $username]);
             if ($user) {
-                $errors['email'] = 'Email already exists';
+                $errors['username'] = 'User already exists';
             } else {
-
+                $stor->add([
+                    'username' => $username,
+                    'email' => $email,
+                    'password' => $password,
+                    'isAdmin' => false
+                ]);
                 header('location: login.php');
                 exit();
             }
@@ -59,39 +66,39 @@
                     <label for="username" class="form-label">Username</label>
                     <div class="input-group has-validation">
                         <span class="input-group-text" id="inputGroupPrepend3">@</span>
-                        <input type="text" class="form-control is-invalid" id="username" aria-describedby="inputGroupPrepend3 validationServerUsernameFeedback" name="username" value="<?= $username ?? ''?>">
-                        <div id="usernameFeedback" class="invalid-feedback">
-                            Please choose a username.
+                        <input type="text" class="form-control <?= ($errors['username'] ?? '') ? "is-invalid" : "" ?> " id="username" aria-describedby="inputGroupPrepend3 validationServerUsernameFeedback" name="username" value="<?= $username ?? ' ' ?>">
+                        <div id="usernameFeedback" class="invalid-feedback <?= ($errors['username'] ?? '') ? "" : "d-none" ?>">
+                            <?= $errors['username'] ?? '' ?>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 mt-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control is-valid" id="email" value="" name="email" value="<?= $email ?? ''?>">
-                    <div class="valid-feedback">
-                    Looks good!
+                    <input type="email" class="form-control <?= ($errors['email'] ?? '') ? "is-invalid" : "" ?> " id="email" name="email" value="<?= $email ?? ''?>">
+                    <div class="invalid-feedback <?= ($errors['email'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['email'] ?>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-4 mt-3">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control is-valid" id="password" value="" name="password" value="<?= $password ?? ''?>">
-                    <div class="valid-feedback">
-                    Looks good!
+                    <input type="password" class="form-control <?= ($errors['password'] ?? '') ? "is-invalid" : "" ?>" id="password" name="password" value="<?= $password ?? ''?>">
+                    <div class="invalid-feedback <?= ($errors['password'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['password'] ?> 
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control is-invalid" id="password" value="" name="cpassword" value="<?= $cpassword ?? ''?>">
-                    <div class="invalid-feedback">
-                    Passwords mismatch!
+                <div class="col-md-4 mt-3">
+                    <label for="password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control <?= ($errors['cpassword'] ?? '') ? "is-invalid" : "" ?>" id="cpassword" name="cpassword" value="<?= $cpassword ?? ''?>" value="<?= $cpassword ?? ''?>">
+                    <div class="invalid-feedback <?= ($errors['cpassword'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['cpassword'] ?>
                     </div>
                 </div>
 
 
-                <div class="col-12">
+                <div class="col-12 mt-3">
                     <button class="btn btn-primary" type="submit">Register</button>
                 </div>
             </form>

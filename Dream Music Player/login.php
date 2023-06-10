@@ -64,6 +64,7 @@
                     Username or Password are incorrect!
                 </div>
                 <br>
+                <a href="registration.php" type="button" class="btn btn-warning">Sign-up</a>
                 <input type="submit" class="btn btn-primary" value="Login">
             </form>
         </div>

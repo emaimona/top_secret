@@ -41,7 +41,7 @@
 
                     <div class="text-end d-flex flex-row justify-content-center align-items-center">
                         <?php if ($logged) : ?>
-                            <h3 class="lead pe-5">Welcome <?= $user['username']?></h3> 
+                            <h3 class="lead pe-5">Welcome <span class="text-info b"><?= $user['username']?></h3></span>
                             <a href="logout.php" type="button" class="btn btn-outline-danger">Log out</a>
                         <?php else : ?>
                             <a href="login.php" type="button" class="btn btn-outline-light me-2">Login</a>
@@ -63,15 +63,15 @@
                 <ul class="nav nav-pills flex-column mb-auto">
                 <li class="nav-item">
                     <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
-                    <label class="form-check-label" for="flexCheckDefault">
+                    <input class="form-check-input" type="checkbox" id="title" name="title" checked>
+                    <label class="form-check-label" for="title">
                         Title
                     </label>
                 </div>
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                        <input class="form-check-input" type="checkbox" id="flexCheckDefault">
                         <label class="form-check-label" for="flexCheckDefault">
                             Author
                         </label>
@@ -79,24 +79,24 @@
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
+                        <input class="form-check-input" type="checkbox" id="lengthinterval" name="lengthinterval">
+                        <label class="form-check-label" for="lengthinterval">
                         Length interval
                         </label>
                     </div>
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
+                        <input class="form-check-input" type="checkbox" id="yearinterval" name="yearinterval">
+                        <label class="form-check-label" for="yearinterval">
                         Year interval
                         </label>
                     </div>
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
+                        <input class="form-check-input" type="checkbox" id="genres" name="genres">
+                        <label class="form-check-label" for="genres">
                         Genres
                         </label>
                     </div>

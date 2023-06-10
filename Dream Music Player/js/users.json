@@ -19,5 +19,40 @@
         "email": "email3@email.hu",
         "password": "pw3",
         "isAdmin": false
+    },
+    "userid5": {
+        "username": "a",
+        "email": "emanuelmaimona@hotmail.com",
+        "password": "a",
+        "isAdmin": false,
+        "id": "userid5"
+    },
+    "userid6": {
+        "username": "b",
+        "email": "emanuelmaimona@hotmail.com",
+        "password": "a",
+        "isAdmin": false,
+        "id": "userid6"
+    },
+    "userid7": {
+        "username": "c",
+        "email": "emanuelmaimona@hotmail.com",
+        "password": "a",
+        "isAdmin": false,
+        "id": "userid7"
+    },
+    "userid8": {
+        "username": "d",
+        "email": "emanuelmaimona@hotmail.com",
+        "password": "d",
+        "isAdmin": false,
+        "id": "userid8"
+    },
+    "userid9": {
+        "username": "Emanuel Nzinga Maimona",
+        "email": "svbiic@pte.hu",
+        "password": "a",
+        "isAdmin": false,
+        "id": "userid9"
     }
 }

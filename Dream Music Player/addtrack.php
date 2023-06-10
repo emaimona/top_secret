@@ -1,3 +1,60 @@
+<?php
+    include_once('trackstorage.php');
+    $title = $_POST['title'] ?? '';
+    $artist = $_POST['artist'] ?? '';
+    $length = $_POST['length'] ?? '';
+    $year = $_POST['year'] ?? '';
+    $genres = $_POST['genres'] ?? '';
+
+    $errors = [];
+    if ($_POST) {
+        if (!$title) {
+            $errors['title'] = 'Title is required';
+        }
+        if (!$artist) {
+            $errors['artist'] = 'Artist is required';
+        }
+        if ($length === "") {
+            $errors['length'] = 'Length is required';
+        } else if (filter_var($length, FILTER_VALIDATE_INT) === false) {
+            $errors['length'] = "Length must be valid";
+        } else if ($length <= 0) {
+            $errors['length'] = "Length must be positive";
+        }
+
+        if ($year === "") {
+            $errors['year'] = 'Year is required';
+        } else if (filter_var($year, FILTER_VALIDATE_INT) === false) {
+            $errors['year'] = "Year must be valid";
+        } else if ($year <= 0) {
+            $errors['year'] = "Year must be positive";
+        }
+
+        if (!$genres) {
+            $errors['genres'] = 'Genres is required';
+        }
+
+        if (!$errors) {
+            $stor = new TrackStorage();
+            $track = $stor->findOne(['title' => $title]);
+            if ($track) {
+                $errors['title'] = 'Track already exists';
+            } else {
+                $stor->add([
+                    'title' => $title,
+                    'artist' => $artist,
+                    'length' => $length,
+                    'year' => $year,
+                    'genres' => $genres
+                ]);
+                header('location: admin.php');
+                exit();
+            }
+        }
+    }
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,52 +72,51 @@
         <h4>New Track</h4>
 
         <div class="form">
-            <form action="registration.php" method="POST" class="" novalidate>
-
+            <form action="addtrack.php" method="POST" class="" novalidate>
                 <div class="col-md-4">
                     <label for="title" class="form-label">Title</label>
-                    <input type="text" class="form-control is-valid" id="title" value="">
-                    <div class="invalid-feedback">
-                    Looks good!
+                    <input type="text" class="form-control <?= ($errors['title'] ?? '') ? "is-invalid" : "" ?>" id="title" value="<?= $title ?? ''?>" name="title">
+                    <div class="invalid-feedback <?= ($errors['title'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['title'] ?>
                     </div>
                 </div>
 
                 <div class="col-md-4 mt-3">
                     <label for="Artist" class="form-label">Artist</label>
-                    <input type="text" class="form-control is-valid" id="Artist" value="">
-                    <div class="valid-feedback">
-                        Looks good!
+                    <input type="text" class="form-control <?= ($errors['artist'] ?? '') ? "is-invalid" : "" ?>" id="artist" value="<?= $artist ?? ''?>" name="artist">
+                    <div class="invalid-feedback <?= ($errors['artist'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['artist'] ?>
                     </div>
                 </div>
 
                 <div class="col-md-4 mt-3">
                     <label for="length" class="form-label">Length</label>
-                    <input type="number" class="form-control is-invalid" id="length">
-                    <div class="invalid-feedback">
-                        Length should be greater than 0!
+                    <input type="number" class="form-control <?= ($errors['length'] ?? '') ? "is-invalid" : "" ?>" id="length" value="<?= $length ?? ''?>" name="length">
+                    <div class="invalid-feedback <?= ($errors['length'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['length'] ?>
                     </div>
                 </div>
 
                 <div class="col-md-4 mt-3">
                     <label for="year" class="form-label">Year</label>
-                    <input type="number" class="form-control is-invalid" id="year">
-                    <div class="invalid-feedback">
-                        Year should be greater than 0!
+                    <input type="number" class="form-control <?= ($errors['year'] ?? '') ? "is-invalid" : "" ?>" id="year" value="<?= $year ?? ''?>" name="year">
+                    <div class="invalid-feedback <?= ($errors['year'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['year'] ?>
                     </div>
                 </div>
 
                 <div class="col-md-4 mt-3">
                     <label for="year" class="form-label">Genres as a comma-separated list</label>
-                    <textarea class="form-control is-invalid" name="fellow-text"  rows="8" placeholder="Pop,Reggae"></textarea>
-                    <div class="invalid-feedback">
-                        Should not be empty!
+                    <textarea class="form-control <?= ($errors['genres'] ?? '') ? "is-invalid" : "" ?>" name="genres"  rows="8" placeholder="Pop,Reggae" value="<?= $genres ?? ''?>"></textarea>
+                    <div class="invalid-feedback <?= ($errors['genres'] ?? '') ? "" : "d-none" ?>">
+                        <?= $errors['genres'] ?>
                     </div>
                 </div>
               
 
                 <div class="controls mt-5">
                      <button type="button" class="btn btn-outline-danger mx-5">Log out</button>
-                     <button type="button" class="btn btn-outline-success mx-5"  type="submit">Add new Track</button>
+                     <button class="btn btn-outline-success mx-5"  type="submit">Add new Track</button>
                 </div>
             </form>
         </div>
