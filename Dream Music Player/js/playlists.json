@@ -3,7 +3,7 @@
         "id": 0,
         "name": "Best early 2000s hits",
         "public": true,
-        "created_by": "userid2",
+        "created_by": "user2",
         "tracks": [
             1,
             2
@@ -13,7 +13,7 @@
         "id": 1,
         "name": "Pretty ladies who sing",
         "public": true,
-        "created_by": "userid1",
+        "created_by": "user1",
         "tracks": [
             0,
             2
@@ -23,7 +23,7 @@
         "id": 2,
         "name": "Rock Anthems",
         "public": true,
-        "created_by": "userid3",
+        "created_by": "user3",
         "tracks": [
             3,
             5,
@@ -36,7 +36,7 @@
         "id": 3,
         "name": "Best of the 90s",
         "public": true,
-        "created_by": "userid4",
+        "created_by": "user4",
         "tracks": [
             6,
             8,
@@ -49,7 +49,7 @@
         "id": 4,
         "name": "Pop Party Mix",
         "public": true,
-        "created_by": "userid5",
+        "created_by": "user5",
         "tracks": [
             11,
             14,
@@ -62,7 +62,7 @@
         "id": 5,
         "name": "Country Classics",
         "public": true,
-        "created_by": "userid6",
+        "created_by": "user6",
         "tracks": [
             17,
             19,
@@ -75,7 +75,7 @@
         "id": 6,
         "name": "Chill Vibes",
         "public": true,
-        "created_by": "userid7",
+        "created_by": "user7",
         "tracks": [
             23,
             25,
@@ -87,7 +87,7 @@
         "id": 7,
         "name": "Throwback Jams",
         "public": true,
-        "created_by": "userid8",
+        "created_by": "user8",
         "tracks": [
             28,
             30
@@ -97,7 +97,7 @@
         "id": 8,
         "name": "Indie Hits",
         "public": true,
-        "created_by": "userid9",
+        "created_by": "user9",
         "tracks": [
             30
         ]
@@ -106,7 +106,7 @@
         "id": 9,
         "name": "Alternative Beats",
         "public": true,
-        "created_by": "userid10",
+        "created_by": "user10",
         "tracks": [
             4,
             7,
@@ -119,7 +119,7 @@
         "id": 10,
         "name": "Top Hits 2023",
         "public": true,
-        "created_by": "userid11",
+        "created_by": "user11",
         "tracks": [
             1,
             5,
@@ -132,7 +132,7 @@
         "id": 11,
         "name": "Throwback Pop",
         "public": true,
-        "created_by": "userid12",
+        "created_by": "user12",
         "tracks": [
             0,
             4,
@@ -145,7 +145,7 @@
         "id": 12,
         "name": "Classic Rock",
         "public": true,
-        "created_by": "userid13",
+        "created_by": "user13",
         "tracks": [
             2,
             6,
@@ -158,7 +158,7 @@
         "id": 13,
         "name": "R&B Essentials",
         "public": true,
-        "created_by": "userid14",
+        "created_by": "user14",
         "tracks": [
             3,
             7,
@@ -171,7 +171,7 @@
         "id": 14,
         "name": "Dance Party",
         "public": true,
-        "created_by": "userid15",
+        "created_by": "user15",
         "tracks": [
             1,
             5,
@@ -184,7 +184,7 @@
         "id": 15,
         "name": "Best of the 80s",
         "public": true,
-        "created_by": "userid16",
+        "created_by": "user16",
         "tracks": [
             0,
             4,
@@ -197,7 +197,7 @@
         "id": 16,
         "name": "Acoustic Favorites",
         "public": true,
-        "created_by": "userid17",
+        "created_by": "user17",
         "tracks": [
             2,
             6,
@@ -210,7 +210,7 @@
         "id": 17,
         "name": "Hip Hop Hits",
         "public": true,
-        "created_by": "userid18",
+        "created_by": "user18",
         "tracks": [
             3,
             7,
@@ -223,7 +223,7 @@
         "id": 18,
         "name": "Summer Vibes",
         "public": true,
-        "created_by": "userid19",
+        "created_by": "user19",
         "tracks": [
             1,
             5,
@@ -236,7 +236,7 @@
         "id": 19,
         "name": "Throwback R&B",
         "public": true,
-        "created_by": "userid20",
+        "created_by": "user20",
         "tracks": [
             0,
             4,
@@ -249,7 +249,7 @@
         "id": 20,
         "name": "EDM Hits",
         "public": true,
-        "created_by": "userid21",
+        "created_by": "user21",
         "tracks": [
             2,
             6,
@@ -262,7 +262,7 @@
         "id": 21,
         "name": "Soulful Sounds",
         "public": true,
-        "created_by": "userid22",
+        "created_by": "user22",
         "tracks": [
             3,
             7,
@@ -275,7 +275,7 @@
         "id": 22,
         "name": "Feel-Good Pop",
         "public": true,
-        "created_by": "userid23",
+        "created_by": "user23",
         "tracks": [
             1,
             5,
@@ -288,7 +288,7 @@
         "id": 23,
         "name": "Rock Classics",
         "public": true,
-        "created_by": "userid24",
+        "created_by": "user24",
         "tracks": [
             0,
             4,
@@ -301,7 +301,7 @@
         "id": 24,
         "name": "Piano Ballads",
         "public": true,
-        "created_by": "userid25",
+        "created_by": "user25",
         "tracks": [
             2,
             6,
@@ -314,7 +314,7 @@
         "id": 25,
         "name": "Latin Party",
         "public": true,
-        "created_by": "userid26",
+        "created_by": "user26",
         "tracks": [
             3,
             7,
@@ -327,7 +327,7 @@
         "id": 26,
         "name": "Energetic Workout",
         "public": true,
-        "created_by": "userid27",
+        "created_by": "user27",
         "tracks": [
             1,
             5,
@@ -340,7 +340,7 @@
         "id": 27,
         "name": "Throwback Pop Punk",
         "public": true,
-        "created_by": "userid28",
+        "created_by": "user28",
         "tracks": [
             0,
             4,
@@ -353,7 +353,7 @@
         "id": 28,
         "name": "Guitar Solos",
         "public": true,
-        "created_by": "userid29",
+        "created_by": "user29",
         "tracks": [
             2,
             6,
@@ -366,7 +366,7 @@
         "id": 29,
         "name": "Rap Bangers",
         "public": true,
-        "created_by": "userid30",
+        "created_by": "user30",
         "tracks": [
             3,
             7,
@@ -379,7 +379,7 @@
         "id": 30,
         "name": "Feel-Good Country",
         "public": true,
-        "created_by": "userid31",
+        "created_by": "user31",
         "tracks": [
             1,
             5,
@@ -392,7 +392,7 @@
         "id": 31,
         "name": "Throwback Hip Hop",
         "public": true,
-        "created_by": "userid32",
+        "created_by": "user32",
         "tracks": [
             0,
             4,
@@ -405,7 +405,7 @@
         "id": 32,
         "name": "Summer Hits",
         "public": true,
-        "created_by": "userid33",
+        "created_by": "user33",
         "tracks": [
             2,
             6,
@@ -418,7 +418,7 @@
         "id": 33,
         "name": "Classic R&B",
         "public": true,
-        "created_by": "userid34",
+        "created_by": "user34",
         "tracks": [
             3,
             7,
@@ -431,7 +431,7 @@
         "id": 34,
         "name": "Dance Floor Fillers",
         "public": true,
-        "created_by": "userid35",
+        "created_by": "user35",
         "tracks": [
             1,
             5,
@@ -472,10 +472,10 @@
         "created_by": "Emanuel Nzinga Maimona",
         "tracks": [
             0,
-            1,
             2,
             3,
-            4
+            4,
+            30
         ]
     },
     {
@@ -484,7 +484,6 @@
         "public": false,
         "created_by": "Emanuel Nzinga Maimona",
         "tracks": [
-            1,
             3,
             5,
             8,
@@ -501,5 +500,17 @@
             3
         ],
         "id": 39
+    },
+    {
+        "name": "I am Mozart",
+        "public": false,
+        "created_by": "user1",
+        "tracks": [
+            1,
+            2,
+            3,
+            4
+        ],
+        "id": 40
     }
 ]

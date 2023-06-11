@@ -5,5 +5,19 @@
         "email": "email1@email.hu",
         "password": "$2y$10$jOOHpjTEnf0g5nRhGoL.N.\/Eq732KLx25nYJ6CReAgjA6ROBvd9ze",
         "isAdmin": true
+    },
+    "userid2": {
+        "id": "userid2",
+        "username": "Emanuel Nzinga Maimona",
+        "email": "svbiic@pte.hu",
+        "password": "$2y$10$rKdrMGzp9Gm1YAWXvj.MfeoMR5OW0wWgWtuWEEECxICMVDO9nMzXe",
+        "isAdmin": false
+    },
+    "userid3": {
+        "id": "userid3",
+        "username": "user1",
+        "email": "user1@mail.com",
+        "password": "$2y$10$D16o6XRIL8o7fH.YYnVJveoh0U.l5MOkycQl3du3Vo4aL.bKnBa5W",
+        "isAdmin": false
     }
 }
