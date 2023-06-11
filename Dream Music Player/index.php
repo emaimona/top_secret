@@ -1,13 +1,57 @@
 <?php
     session_start();
+    include_once 'userStorage.php';
+    include_once 'trackStorage.php';
+    include_once 'playListStorage.php';
+    
+    //* p = 0 -> private, p = 1 -> public
+    //* pid = playlist id
+
+    $p = $_GET['pid'] ?? 0;
+    $pid = $_GET['pid'] ?? 0;
+
+    $uStor = new userStorage();
+    $pStor = new playListStorage();
+    $tStor = new trackStorage();
 
     $logged = true;
+    $isPublic = true;
+    $user = "";
+    
     if (!isset($_SESSION['user_id'])) {
         $logged = false;
     } else {
-        include_once 'userStorage.php';
-        $stor = new userStorage();
-        $user = $stor->findById($_SESSION['user_id']);
+        $user = $uStor->findById($_SESSION['user_id']);
+        $isPublic = ($p = $_GET['p'] ?? 0) == 0 ? true : false;
+    }
+
+    $publicPlaylists = $pStor->findAll(['public' => true]);
+    $privatePlaylists = $pStor->findAll(['public' => false, 'created_by' => $user['username']]);
+
+    $curPlaylist = [];
+    $selectedPlaylist = [];
+
+    if (!$isPublic && count($privatePlaylists) > 0) {
+        if (array_key_exists($pid, $privatePlaylists)) {
+            $curPlaylist = $privatePlaylists[$pid];
+        } else {
+            $curPlaylist = $privatePlaylists[$pid = array_key_first($privatePlaylists)];
+        }
+        $selectedPlaylist = $privatePlaylists;
+    } else if (array_key_exists($pid, $publicPlaylists)) {
+        $curPlaylist = $publicPlaylists[$pid];
+        $selectedPlaylist = $publicPlaylists;
+    } else {
+        $curPlaylist = $publicPlaylists[$pid = array_key_first($publicPlaylists)];
+        $selectedPlaylist = $publicPlaylists;
+    }
+
+    $tracks = $tStor->findAll();
+    $tracksToShow = [];
+    foreach ($tracks as $t) {
+        if (in_array(intval($t['id']), (array)$selectedPlaylist[$pid]['tracks'])) {
+            $tracksToShow[$t['id']] = $t;
+        }
     }
 ?>
 
@@ -34,9 +78,7 @@
                     </a>
 
                     <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
-                        <li><a href="#" class="btn btn-outline-info nav-link px-2 text-secondary">Public playlists</a></li>
-                        <li><a href="#" class="nav-link px-2 text-white">Private Playlist</a></li>
-                
+                       
                     </ul>
 
                     <div class="text-end d-flex flex-row justify-content-center align-items-center">
@@ -106,33 +148,71 @@
 
                 
             <div class="container-fluid pb-3">
-                <p class="lead text-center pt-2">Welcome to a beta version of </p>
+                <p class="lead text-center pt-2">Welcome to a beta version of Dream Music Player. 
+                    <br>Start of by selecting a playlist, public or private using the arrows (only if logged in), 
+                    <br>browse through the tracks, create new playlists and enjoy!
+                </p>
                 <div class="d-grid gap-3" style="grid-template-columns: 1fr 1fr 1fr;">
                     <div class="bg-body-tertiary border rounded-3">
-                        <br><br><br><br><br><br><br><br><br><br>
+                        
+                    <h3 class="text text-center py-3"> 
+                        <?php if($logged):?>
+                            <a href="?p=<?= $isPublic ? "1" : "0"?>"> <i class="bi bi-caret-left-fill"></i></a> 
+                        <?php endif; ?>
+                        <?= $isPublic ? "Public" : "Private" ?> Playlist(s) 
+                        <?php if($logged):?>
+                            <a href="?p=<?= $isPublic ? "1" : "0"?>"> <i class="bi bi-caret-right-fill"></i></a> 
+                        <?php endif; ?> 
+                    </h3>
+                            <?php if (!$isPublic && count($privatePlaylists) == 0) : ?>
+                                <p class="text text-center">You do not have any private playlists, a public one was automatically selected, Please create one!</p>
+                            <?php else : ?>
+                                <div class="playlist-container" style="height: 70vh; overflow-y: auto;">
+                                    <div class="list-group list-group-flush border-bottom scrollarea">
+                                        <?php foreach($selectedPlaylist as $playlist) : ?>
+                                            <a id="<?= $playlist['id'] == $pid ? "clicked-playlist-link" : ""?>" href="?p=<?=$p?>&pid=<?= $playlist['id']?>" class="list-group-item list-group-item-action py-3 lh-sm <?= $playlist['id'] == $pid ? "active" : "" ?>">
+                                                <div class="d-flex w-100 align-items-center justify-content-between">
+                                                    <strong class="mb-1"><?= $playlist['name'] ?></strong>
+                                                </div>
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
                     </div>
                     <div class="bg-body-tertiary border rounded-3">
-                        <br><br><br><br><br><br><br><br><br><br>
-                        <br><br><br><br><br><br><br><br><br><br>
-                    </div>
-                    <div class="bg-body-tertiary border rounded-3">
-                        <h3 class="text text-center py-3">My lovely shit</h3>
-                        <div class="list-group list-group-flush border-bottom scrollarea">
-                            <a href="#" class="list-group-item list-group-item-action active py-3 lh-sm" aria-current="true">
-                                <div class="d-flex w-100 align-items-center justify-content-between">
-                                <strong class="mb-1">List group item heading</strong>
-                                <small>Wed</small>
-                                </div>
-                                <div class="col-10 mb-1 small">Some placeholder content in a paragraph below the heading and date.</div>
-                            </a>
-                            <a href="#" class="list-group-item list-group-item-action py-3 lh-sm">
-                                <div class="d-flex w-100 align-items-center justify-content-between">
-                                <strong class="mb-1">List group item heading</strong>
-                                <small class="text-body-secondary">Tues</small>
-                                </div>
-                                <div class="col-10 mb-1 small">Some placeholder content in a paragraph below the heading and date.</div>
-                            </a>
+                        <h3 class="text text-center py-3">All tracks</h3>
+
+                        <div class="tracks-container" style="height: 70vh; overflow-y: auto;">
+                            <div class="list-group list-group-flush border-bottom scrollarea">
+                                <?php foreach($tracksToShow as $track) : ?>
+                                    <a href="trackdetail.php?id=<?= $track['id'] ?>" class="list-group-item list-group-item-action py-3 lh-sm">
+                                        <div class="d-flex w-100 align-items-center justify-content-between">
+                                            <strong class="mb-1"><?= $track['title'] ?></strong>
+                                            <small class="text-body-secondary"><?= $track['artist'] ?></small>
+                                        </div>
+                                        <!-- <div class="col-10 mb-1 small"> tracks</div> -->
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
+
+
+                    </div>
+                    <div class="bg-body-tertiary border rounded-3">
+                        <div class="container px-4 py-4">
+                            <i class="bi bi-play-circle" style="font-size: 2.5rem;"></i>
+                            <h3 class="fs-2 text-body-emphasis"><?= $curPlaylist['name'] ?></h3>
+                            <p class="fs-5 m-0 text-muted"><b>Creator:</b> <?= $curPlaylist['created_by'] ?></p>
+                            <p class="fs-5 text-muted"><b>Number of tracks:</b> <?= count($curPlaylist['tracks']) ?></p>
+
+                            <div class="col-12 text-center d-block">
+                                <a href="playlistdetail.php?id=<?= $curPlaylist['id']?>" type="button" class="d-block btn btn-outline-warning mx-5">View Details</a> <br>
+                                <?php if($logged):?>
+                                    <a href="newplaylist.php" type="button" class="d-block btn btn-outline-success mx-5">New Playlist</a>
+                                <?php endif; ?>
+                            </div>
                     </div>
                 </div>
             </div>
@@ -140,5 +220,18 @@
         </div>
        
     </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // Find the clicked link in the DOM
+            var clickedLink = document.getElementById("clicked-playlist-link");
+
+            var playlistContainer = document.querySelector(".playlist-container");
+
+            // Scroll the playlist container to show the clicked link
+            playlistContainer.scrollTop = clickedLink.offsetTop - 290;
+        });
+    </script>
+
 </body>
 </html>

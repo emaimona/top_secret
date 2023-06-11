@@ -1,14 +1,11 @@
 [
     {
-        "id": 0,
+        "id": "0",
         "title": "Baby One More Time",
         "artist": "Britney Spears",
-        "length": 237,
-        "year": 1998,
-        "genres": [
-            "dance pop",
-            "teen pop"
-        ]
+        "length": "237",
+        "year": "1998",
+        "genres": "dance pop,teen pop"
     },
     {
         "id": 1,
@@ -33,19 +30,306 @@
         ]
     },
     {
+        "id": 3,
         "title": "Lovely life",
         "artist": "Emanuel",
-        "length": "1",
-        "year": "1",
-        "genres": "Pop,Rumba",
-        "id": 3
+        "length": 1,
+        "year": 1,
+        "genres": [
+            "Pop",
+            "Rumba"
+        ]
     },
     {
+        "id": 4,
         "title": "Let's rock it",
         "artist": "John",
-        "length": "120",
-        "year": "2021",
-        "genres": "Reggae,Slow",
-        "id": 4
+        "length": 120,
+        "year": 2021,
+        "genres": [
+            "Reggae",
+            "Slow"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Amazing Grace",
+        "artist": "Will Smith",
+        "length": 140,
+        "year": 2009,
+        "genres": [
+            "Gospel"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Grace",
+        "artist": "Michael Smith",
+        "length": 120,
+        "year": 2020,
+        "genres": [
+            "Slow"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Awesome God",
+        "artist": "Rich Mullins",
+        "length": 180,
+        "year": 2022,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Mighty to Save",
+        "artist": "Hillsong Worship",
+        "length": 210,
+        "year": 2019,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 9,
+        "title": "How Great Is Our God",
+        "artist": "Chris Tomlin",
+        "length": 195,
+        "year": 2017,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Blessed Be Your Name",
+        "artist": "Matt Redman",
+        "length": 220,
+        "year": 2020,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 11,
+        "title": "In Christ Alone",
+        "artist": "Keith Getty",
+        "length": 185,
+        "year": 2015,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 12,
+        "title": "Cornerstone",
+        "artist": "Hillsong Worship",
+        "length": 210,
+        "year": 2018,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 13,
+        "title": "Shout to the Lord",
+        "artist": "Darlene Zschech",
+        "length": 250,
+        "year": 1993,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 14,
+        "title": "Open the Eyes of My Heart",
+        "artist": "Michael W. Smith",
+        "length": 195,
+        "year": 1997,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 15,
+        "title": "Oceans (Where Feet May Fail)",
+        "artist": "Hillsong United",
+        "length": 380,
+        "year": 2013,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 16,
+        "title": "What a Beautiful Name",
+        "artist": "Hillsong Worship",
+        "length": 328,
+        "year": 2016,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 17,
+        "title": "Reckless Love",
+        "artist": "Cory Asbury",
+        "length": 326,
+        "year": 2017,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 18,
+        "title": "Build My Life",
+        "artist": "Housefires",
+        "length": 310,
+        "year": 2016,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 19,
+        "title": "Great Are You Lord",
+        "artist": "All Sons & Daughters",
+        "length": 320,
+        "year": 2011,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 20,
+        "title": "This Is Amazing Grace",
+        "artist": "Phil Wickham",
+        "length": 280,
+        "year": 2013,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 21,
+        "title": "Holy Spirit",
+        "artist": "Francesca Battistelli",
+        "length": 252,
+        "year": 2014,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 22,
+        "title": "Good Good Father",
+        "artist": "Chris Tomlin",
+        "length": 265,
+        "year": 2015,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 23,
+        "title": "10,000 Reasons (Bless the Lord)",
+        "artist": "Matt Redman",
+        "length": 280,
+        "year": 2011,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 24,
+        "title": "Forever (We Sing Hallelujah)",
+        "artist": "Kari Jobe",
+        "length": 323,
+        "year": 2014,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 25,
+        "title": "King of My Heart",
+        "artist": "Bethel Music",
+        "length": 296,
+        "year": 2016,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 26,
+        "title": "No Longer Slaves",
+        "artist": "Bethel Music",
+        "length": 371,
+        "year": 2015,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 27,
+        "title": "Here I Am to Worship",
+        "artist": "Tim Hughes",
+        "length": 240,
+        "year": 2001,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 28,
+        "title": "You Say",
+        "artist": "Lauren Daigle",
+        "length": 268,
+        "year": 2018,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": 29,
+        "title": "Way Maker",
+        "artist": "Sinach",
+        "length": 355,
+        "year": 2015,
+        "genres": [
+            "Gospel",
+            "Contemporary Christian"
+        ]
+    },
+    {
+        "id": "30",
+        "title": "Deus de Promessas",
+        "artist": "Nice Zulo",
+        "length": "123",
+        "year": "2022",
+        "genres": "Contemporary"
     }
 ]

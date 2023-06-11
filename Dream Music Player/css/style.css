@@ -1,3 +1,24 @@
 .cont {
     padding: 0 !important;
 }
+
+.track-link {
+    color: #000;
+    text-decoration: none;
+}
+
+.std-forms {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.std-forms label, .std-forms .alert, .std-forms input:not([type="submit"]), .std-forms textarea, .invalid-feedback {
+    min-width: 300px;
+}
+
+.addtrack-form form * {
+    margin: auto;
+}
+
