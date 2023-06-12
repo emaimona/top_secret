@@ -24,6 +24,7 @@
     
     if (!isset($_SESSION['user_id'])) {
         $logged = false;
+        $p = 0;
     } else {
         $user = $uStor->findById($_SESSION['user_id']);
         $isPublic = ($p = $_GET['p'] ?? 0) == 0 ? true : false;
