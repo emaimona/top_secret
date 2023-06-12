@@ -89,8 +89,7 @@
         "public": true,
         "created_by": "user8",
         "tracks": [
-            28,
-            30
+            28
         ]
     },
     {
@@ -98,9 +97,7 @@
         "name": "Indie Hits",
         "public": true,
         "created_by": "user9",
-        "tracks": [
-            30
-        ]
+        "tracks": []
     },
     {
         "id": 9,
@@ -467,20 +464,19 @@
     },
     {
         "id": 37,
-        "name": "Thousands dollar",
+        "name": "Derty Love",
         "public": false,
         "created_by": "Emanuel Nzinga Maimona",
         "tracks": [
             0,
             2,
             3,
-            4,
-            30
+            4
         ]
     },
     {
         "id": 38,
-        "name": "Maimona",
+        "name": "Sad hours",
         "public": false,
         "created_by": "Emanuel Nzinga Maimona",
         "tracks": [
@@ -488,18 +484,47 @@
             5,
             8,
             10,
+            17,
             19
         ]
     },
     {
-        "name": "for fun 2",
+        "id": 39,
+        "name": "For fun 2",
         "public": true,
         "created_by": "Emanuel Nzinga Maimona",
         "tracks": [
+            0,
+            1,
             2,
-            3
-        ],
-        "id": 39
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ]
     },
     {
         "name": "I am Mozart",
@@ -512,5 +537,61 @@
             4
         ],
         "id": 40
+    },
+    {
+        "id": 41,
+        "name": "Best of All times",
+        "public": false,
+        "created_by": "Emanuel Nzinga Maimona",
+        "tracks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+        ]
+    },
+    {
+        "id": 42,
+        "name": "To be deleted",
+        "public": false,
+        "created_by": "Emanuel Nzinga Maimona",
+        "tracks": []
+    },
+    {
+        "name": "I am the GOAT",
+        "public": false,
+        "created_by": "T\u0171ri Erik",
+        "tracks": [
+            1,
+            2,
+            4
+        ],
+        "id": 43
     }
 ]

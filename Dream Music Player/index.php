@@ -4,32 +4,32 @@
     include_once 'trackStorage.php';
     include_once 'playListStorage.php';
     
-    //* p = 0 -> private, p = 1 -> public
+    //* p = 1 -> private, p = 0 -> public
     //* pid = playlist id
 
-    $p = $_GET['pid'] ?? 0;
+    $p = $_GET['p'] ?? 0;
     $pid = $_GET['pid'] ?? 0;
 
     $uStor = new userStorage();
     $pStor = new playListStorage();
     $tStor = new trackStorage();
 
+    $user = [];
     $logged = true;
     $isPublic = true;
-    $user = "";
+    $curPlaylist = [];
+    $selectedPlaylist = [];
+    $privatePlaylists = [];
+    $publicPlaylists = $pStor->findAll(['public' => true]);
     
     if (!isset($_SESSION['user_id'])) {
         $logged = false;
     } else {
         $user = $uStor->findById($_SESSION['user_id']);
         $isPublic = ($p = $_GET['p'] ?? 0) == 0 ? true : false;
+        $privatePlaylists = $pStor->findAll(['public' => false, 'created_by' => $user['username']]);
     }
 
-    $publicPlaylists = $pStor->findAll(['public' => true]);
-    $privatePlaylists = $pStor->findAll(['public' => false, 'created_by' => $user['username']]);
-
-    $curPlaylist = [];
-    $selectedPlaylist = [];
 
     if (!$isPublic && count($privatePlaylists) > 0) {
         if (array_key_exists($pid, $privatePlaylists)) {
@@ -46,13 +46,6 @@
         $selectedPlaylist = $publicPlaylists;
     }
 
-    $tracks = $tStor->findAll();
-    $tracksToShow = [];
-    foreach ($tracks as $t) {
-        if (in_array(intval($t['id']), (array)$selectedPlaylist[$pid]['tracks'])) {
-            $tracksToShow[$t['id']] = $t;
-        }
-    }
 
 ?>
 
@@ -62,14 +55,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin</title>
+    <title>Dream Music Player</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
 <body>
     <div class="container-fluid cont">
-
         <header class="p-3 text-bg-dark">
             <div class="container">
                 <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -99,7 +91,7 @@
         <div class="d-flex flex-row"> 
             <div class="d-flex flex-column flex-shrink-0 p-3 col-2 text-bg-dark" style="height: 100vh; border-top: white 1px solid;">
                 <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
-                    <input type="search" class="form-control form-control-dark text-bg-dark" placeholder="Search track..." aria-label="Search">
+                    <input type="search" class="form-control form-control-dark text-bg-dark" id="search_input" placeholder="Search track..." aria-label="Search">
                 </form>
 
                 <span class="text text-center text-secondary mt-2">Filter by</span>
@@ -114,24 +106,24 @@
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="flexCheckDefault">
-                        <label class="form-check-label" for="flexCheckDefault">
-                            Author
+                        <input class="form-check-input" type="checkbox" id="artist" name="artist">
+                        <label class="form-check-label" for="artist">
+                            Artist
                         </label>
                     </div>
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="lengthinterval" name="lengthinterval">
-                        <label class="form-check-label" for="lengthinterval">
+                        <input class="form-check-input" type="checkbox" id="length_interval" name="length_interval">
+                        <label class="form-check-label" for="length_interval">
                         Length interval
                         </label>
                     </div>
                 </li>
                 <li>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="yearinterval" name="yearinterval">
-                        <label class="form-check-label" for="yearinterval">
+                        <input class="form-check-input" type="checkbox" id="year_interval" name="year_interval">
+                        <label class="form-check-label" for="year_interval">
                         Year interval
                         </label>
                     </div>
@@ -186,16 +178,8 @@
                         <h3 class="text text-center py-3">All tracks</h3>
 
                         <div class="tracks-container" style="height: 70vh; overflow-y: auto;">
-                            <div class="list-group list-group-flush border-bottom scrollarea">
-                                <?php foreach($tracksToShow as $track) : ?>
-                                    <a href="trackdetail.php?id=<?= $track['id'] ?>" class="list-group-item list-group-item-action py-3 lh-sm">
-                                        <div class="d-flex w-100 align-items-center justify-content-between">
-                                            <strong class="mb-1"><?= $track['title'] ?></strong>
-                                            <small class="text-body-secondary"><?= $track['artist'] ?></small>
-                                        </div>
-                                        <!-- <div class="col-10 mb-1 small"> tracks</div> -->
-                                    </a>
-                                <?php endforeach; ?>
+                            <div class="list-group list-group-flush border-bottom scrollarea" id="track_list">
+                               
                             </div>
                         </div>
 
@@ -222,8 +206,10 @@
        
     </div>
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        var pid = <?= $pid?>;
+        var p = <?= $p ?>;
 
+        document.addEventListener("DOMContentLoaded", function() {
             // Find the clicked link in the DOM
             var clickedLink = document.getElementById("clicked-playlist-link");
 
@@ -233,6 +219,6 @@
             playlistContainer.scrollTop = clickedLink.offsetTop - 290;
         });
     </script>
-
+    <script src="js/ajax.js"></script>
 </body>
 </html>

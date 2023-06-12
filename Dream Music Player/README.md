@@ -19,7 +19,7 @@ Please put an `[X]` in front of every task that you have solved at least partial
 [X] Main page: the names of all public playlists are displayed (1 pt)
 [X] Main page: the number of tracks in the playlist and the name of the user who created the list are also displayed (1 pt)
 [X] Main page: clicking on a playlist displays the details page of that playlist (1 pt)
-[] Main page: there is a working search field for searching tracks by title (2 pts)
+[X] Main page: there is a working search field for searching tracks by title (2 pts)
 [X] Details page: the data of the tracks in the playlist are displayed (2 pts)
 [X] Details page: the top of the details page shows the total playing time of the playlist, i.e. the sum of the length of the tracks in it (1 pt)
 
@@ -42,5 +42,5 @@ Please put an `[X]` in front of every task that you have solved at least partial
 
 ## Extra tasks (additional 5 pts)
 
-[] Parametric search: tracks can also be searched based on their data with multiple filters (title, author, length interval, year interval, genres) (3 pts)
-[] Parametric search: search results are updated with AJAX / fetch technology without reloading the page (2 pts)
+[X] Parametric search: tracks can also be searched based on their data with multiple filters (title, author, length interval, year interval, genres) (3 pts)
+[X] Parametric search: search results are updated with AJAX / fetch technology without reloading the page (2 pts)

@@ -19,5 +19,12 @@
         "email": "user1@mail.com",
         "password": "$2y$10$D16o6XRIL8o7fH.YYnVJveoh0U.l5MOkycQl3du3Vo4aL.bKnBa5W",
         "isAdmin": false
+    },
+    "userid4": {
+        "id": "userid4",
+        "username": "T\u0171ri Erik",
+        "email": "mail@inf.elte.hu",
+        "password": "$2y$10$l43fbrzAasr5UBCLd3thT.VIrKeusT.AH7TZoPni2FetNc2VPI\/su",
+        "isAdmin": false
     }
 }
