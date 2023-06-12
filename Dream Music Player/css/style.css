@@ -22,3 +22,29 @@
     margin: auto;
 }
 
+.main-grids {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 20px;
+}
+
+
+/* change the breakpoinst of the grid on small, medium and large devices */
+@media All and (max-width: 670px) {
+    .main-grids {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        background-color: rgb(79, 160, 102);
+    }
+}
+@media (min-width: 671px) {
+    .main-grids {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (min-width: 990px) {
+    .main-grids {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+

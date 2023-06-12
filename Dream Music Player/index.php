@@ -146,7 +146,7 @@
                     <br>Start of by selecting a playlist, public or private using the arrows (only if logged in), 
                     <br>browse through the tracks, create new playlists and enjoy!
                 </p>
-                <div class="d-grid gap-3" style="grid-template-columns: 1fr 1fr 1fr;">
+                <div class="d-grid gap-3 main-grids">
                     <div class="bg-body-tertiary border rounded-3">
                         
                     <h3 class="text text-center py-3"> 
