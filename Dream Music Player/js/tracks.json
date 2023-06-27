@@ -292,15 +292,12 @@
         ]
     },
     {
-        "id": 27,
+        "id": "27",
         "title": "Here I Am to Worship",
         "artist": "Tim Hughes",
-        "length": 240,
-        "year": 2001,
-        "genres": [
-            "Gospel",
-            "Contemporary Christian"
-        ]
+        "length": "240",
+        "year": "2001",
+        "genres": "Gospel,Contemporary Christian"
     },
     {
         "id": 28,

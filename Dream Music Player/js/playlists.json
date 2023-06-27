@@ -581,7 +581,10 @@
         "name": "To be deleted",
         "public": false,
         "created_by": "Emanuel Nzinga Maimona",
-        "tracks": []
+        "tracks": [
+            1,
+            2
+        ]
     },
     {
         "name": "I am the GOAT",

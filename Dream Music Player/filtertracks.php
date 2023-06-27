@@ -11,7 +11,7 @@
     $length = $_GET['length'] ?? '';
     $year = $_GET['year'] ?? '';
     $genres = $_GET['genres'] ?? '';
-    $p = $_GET['p'] ?? 0; //* public ?
+    $p = $_GET['p'] ?? 0; //* is public ?
     $pid = $_GET['pid'] ?? 0; //* playlist id
 
     
